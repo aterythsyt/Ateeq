@@ -1,0 +1,84 @@
+{% extends 'website/base.html' %}
+{% block title %}About — Ateeq World{% endblock %}
+{% block meta_description %}Discover the story, mission, and team behind Ateeq World digital agency.{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container text-center">
+        <span class="badge bg-success text-uppercase">About</span>
+        <h1 class="fw-bold mt-3">We're the creators behind the campaigns</h1>
+        <p class="lead text-muted">Ateeq World is a collective of filmmakers, developers, and strategists obsessed with impact.</p>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80" alt="Studio" class="img-fluid rounded-4 shadow" loading="lazy">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="fw-bold">Our mission</h2>
+                <p class="text-muted">We exist to help bold brands launch faster, communicate clearer, and connect deeper with their communities. Every project begins with a story worth sharing.</p>
+                <div class="d-flex gap-4 stats">
+                    <div>
+                        <span class="display-5 fw-bold text-success">{{ years_active }}+</span>
+                        <p class="text-muted mb-0">Years designing digital experiences</p>
+                    </div>
+                    <div>
+                        <span class="display-5 fw-bold text-success">{{ services_count }}</span>
+                        <p class="text-muted mb-0">Core services delivered in-house</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="badge bg-success text-uppercase">Team</span>
+            <h2 class="fw-bold">Meet the minds crafting your next chapter</h2>
+            <p class="text-muted">We embed seamlessly with your team, bringing strategic thinking and flawless execution.</p>
+        </div>
+        <div class="row g-4">
+            {% for member in team %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card team-card h-100 text-center">
+                        <div class="team-photo" style="background-image: url('{{ member.photo_url|default:'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=600&q=80' }}');"></div>
+                        <div class="card-body">
+                            <h3 class="h5 fw-semibold">{{ member.name }}</h3>
+                            <p class="text-success text-uppercase small mb-2">{{ member.role }}</p>
+                            <p class="text-muted">{{ member.bio|default:'Passionate about delivering impact-driven creative.' }}</p>
+                            {% if member.linkedin_url %}
+                                <a class="btn btn-outline-success btn-sm" href="{{ member.linkedin_url }}" target="_blank" rel="noopener">Connect <i class="bi bi-linkedin"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted">Add team members in the admin dashboard to introduce your crew.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <h2 class="fw-bold">How we work</h2>
+                <ul class="feature-list">
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Collaborative sprints with weekly feedback loops</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Data-backed optimization layered onto creative execution</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Transparent reporting and dedicated project leads</li>
+                </ul>
+            </div>
+            <div class="col-lg-5">
+                <div class="card shadow-sm p-4 bg-dark text-white rounded-4">
+                    <h3 class="h5">Ready to become our next success story?</h3>
+                    <p>Schedule a working session with the team to map your goals and craft a bespoke roadmap.</p>
+                    <a class="btn btn-success" href="{% url 'website:contact' %}">Plan your session</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

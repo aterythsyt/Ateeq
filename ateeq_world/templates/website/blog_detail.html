@@ -1,0 +1,44 @@
+{% extends 'website/base.html' %}
+{% block title %}{{ post.title }} — Ateeq World{% endblock %}
+{% block meta_description %}{{ post.excerpt }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container text-center">
+        <span class="badge bg-success text-uppercase">Insights</span>
+        <h1 class="fw-bold mt-3">{{ post.title }}</h1>
+        <p class="text-muted">Published {{ post.published_at|date:'F j, Y' }}</p>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                {% if post.hero_image_url %}
+                    <img src="{{ post.hero_image_url }}" alt="{{ post.title }}" class="img-fluid rounded-4 shadow mb-4" loading="lazy">
+                {% endif %}
+                <article class="blog-content">
+                    {{ post.content|linebreaks }}
+                </article>
+                {% if related_posts %}
+                    <div class="mt-5 pt-5 border-top">
+                        <h2 class="h4 fw-semibold mb-4">You might also like</h2>
+                        <div class="row g-4">
+                            {% for item in related_posts %}
+                                <div class="col-md-4">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <span class="badge bg-dark text-uppercase">{{ item.published_at|date:'M d' }}</span>
+                                            <h3 class="h6 fw-semibold mt-2">{{ item.title }}</h3>
+                                            <a class="btn btn-link text-success p-0" href="{% url 'website:blog_detail' item.slug %}">Read more <i class="bi bi-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
