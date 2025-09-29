@@ -1,0 +1,149 @@
+{% extends 'website/base.html' %}
+{% block title %}Ateeq World — Digital Agency{% endblock %}
+{% block meta_description %}Ateeq World partners with ambitious brands to craft engaging videos, high-performing websites, and magnetic social media.{% endblock %}
+{% block content %}
+<section class="hero-section text-white d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1 class="display-4 fw-bold mb-4">Scale your brand with cinematic visuals and conversion-first digital experiences.</h1>
+                <p class="lead mb-4">From storyboard to social launch, we design cohesive campaigns that captivate your audience and drive measurable growth.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a class="btn btn-success btn-lg" href="{% url 'website:contact' %}">Book a Strategy Call</a>
+                    <a class="btn btn-outline-light btn-lg" href="{% url 'website:portfolio' %}">View our work</a>
+                </div>
+            </div>
+            <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="hero-card shadow-lg p-4 bg-dark rounded-4">
+                    <h5 class="text-uppercase text-success">Results Snapshot</h5>
+                    <ul class="list-unstyled mt-3 mb-0">
+                        <li><i class="bi bi-graph-up-arrow text-success"></i> 3x average increase in qualified leads for clients</li>
+                        <li><i class="bi bi-lightning-charge text-success"></i> 2-week sprint launches for campaign-ready pages</li>
+                        <li><i class="bi bi-people text-success"></i> 50+ content partnerships activated in 2023</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light" id="services">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="badge bg-success text-uppercase">What we do</span>
+            <h2 class="fw-bold mt-3">Integrated creative and technology services</h2>
+            <p class="text-muted">Strategic storytelling, design, and distribution to make your next launch unforgettable.</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body">
+                            <div class="icon-wrapper mb-3"><i class="{{ service.icon }}"></i></div>
+                            <h3 class="h5 fw-semibold">{{ service.title }}</h3>
+                            <p class="text-muted">{{ service.short_description }}</p>
+                            <a class="btn btn-link text-success p-0" href="{% url 'website:services' %}#{{ service.slug|default:service.id }}">{{ service.call_to_action }} <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted">Update services in the admin dashboard to populate this section.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Team collaboration" class="img-fluid rounded-4 shadow" loading="lazy">
+            </div>
+            <div class="col-lg-6">
+                <span class="badge bg-dark text-uppercase">Why Ateeq World</span>
+                <h2 class="fw-bold mt-3">An extension of your in-house marketing team</h2>
+                <p class="text-muted">We pair award-winning storytellers with conversion-focused technologists. The result? Digital experiences that feel cinematic, spark engagement, and convert.</p>
+                <ul class="feature-list">
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Cross-functional expertise across video, web, and social</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Growth sprints that prioritize measurable business impact</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Embedded team model with transparent communication</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-dark text-white" id="portfolio">
+    <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center mb-4">
+            <div>
+                <span class="badge bg-success text-uppercase">Portfolio</span>
+                <h2 class="fw-bold mt-3">Recent launches that moved the metrics</h2>
+            </div>
+            <a class="btn btn-outline-light mt-3 mt-lg-0" href="{% url 'website:portfolio' %}">Explore all projects</a>
+        </div>
+        <div class="row g-4">
+            {% for project in featured_projects %}
+                <div class="col-lg-4 col-md-6">
+                    <article class="card project-card h-100">
+                        <img src="{{ project.image_url|default:'https://images.unsplash.com/photo-1522199996660-7b8da3a81a8b?auto=format&fit=crop&w=900&q=80' }}" class="card-img-top" alt="{{ project.title }}" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="h5 fw-semibold">{{ project.title }}</h3>
+                            <p class="text-muted">{{ project.featured_highlight|default:project.description|truncatewords:20 }}</p>
+                            {% if project.project_url %}
+                                <a class="btn btn-link text-success p-0" href="{{ project.project_url }}" target="_blank" rel="noopener">View project <i class="bi bi-box-arrow-up-right"></i></a>
+                            {% endif %}
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted">Showcase projects by adding them in the admin area.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5" id="insights">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+                <h2 class="fw-bold">Fresh insights from the studio</h2>
+                <p class="text-muted">Stay ahead of algorithm updates, UX trends, and creative best practices with our weekly digest.</p>
+                <a class="btn btn-success" href="{% url 'website:blog_list' %}">Read the blog</a>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-4">
+                    {% for post in latest_posts %}
+                        <div class="col-md-6">
+                            <div class="card h-100 blog-card">
+                                <div class="card-body">
+                                    <span class="badge bg-dark text-uppercase">{{ post.published_at|date:'M d' }}</span>
+                                    <h3 class="h5 fw-semibold mt-3">{{ post.title }}</h3>
+                                    <p class="text-muted">{{ post.excerpt }}</p>
+                                    <a class="btn btn-link text-success p-0" href="{% url 'website:blog_detail' post.slug %}">Continue reading <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="col-12 text-muted">Publish your first post to activate the blog section.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-success text-white">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h2 class="fw-bold">Ready to launch something unforgettable?</h2>
+                <p class="lead">Tell us about your next campaign or product launch—we'll show you how to bring it to market in record time.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-outline-light btn-lg" href="{% url 'website:contact' %}">Start a conversation</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

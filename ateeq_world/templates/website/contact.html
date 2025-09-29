@@ -1,0 +1,56 @@
+{% extends 'website/base.html' %}
+{% block title %}Contact — Ateeq World{% endblock %}
+{% block meta_description %}Contact the Ateeq World digital agency team to discuss video, web, or social media projects.{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container text-center">
+        <span class="badge bg-success text-uppercase">Contact</span>
+        <h1 class="fw-bold mt-3">Let's build your next big moment</h1>
+        <p class="lead text-muted">Share a few details and our strategists will reach out within one business day.</p>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4 p-lg-5">
+                        <h2 class="h4 fw-semibold mb-4">Tell us about your project</h2>
+                        {% if form.errors %}
+                            <div class="alert alert-danger">Please correct the highlighted fields.</div>
+                        {% endif %}
+                        <form method="post" class="contact-form">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">{{ form.name.label_tag }}{{ form.name }}{% for error in form.name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                                <div class="col-md-6">{{ form.email.label_tag }}{{ form.email }}{% for error in form.email.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                                <div class="col-md-6">{{ form.company.label_tag }}{{ form.company }}{% for error in form.company.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                                <div class="col-md-6">{{ form.phone.label_tag }}{{ form.phone }}{% for error in form.phone.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                                <div class="col-12">{{ form.subject.label_tag }}{{ form.subject }}{% for error in form.subject.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                                <div class="col-12">{{ form.message.label_tag }}{{ form.message }}{% for error in form.message.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+                            </div>
+                            <button class="btn btn-success btn-lg mt-4" type="submit">Send message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card bg-dark text-white h-100 border-0">
+                    <div class="card-body p-4 p-lg-5">
+                        <h3 class="h5 text-uppercase text-success">How to reach us</h3>
+                        <ul class="list-unstyled mt-4 contact-info">
+                            <li><i class="bi bi-envelope"></i> hello@ateeqworld.com</li>
+                            <li><i class="bi bi-telephone"></i> +1 (800) 555-2233</li>
+                            <li><i class="bi bi-geo-alt"></i> Remote-first, operating globally</li>
+                        </ul>
+                        <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow mt-4">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8354345093686!2d144.9537353153153!3d-37.81720997975157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ5JzAyLjAiUyAxNDTCsDU3JzE5LjQiRQ!5e0!3m2!1sen!2sau!4v1614034064708!5m2!1sen!2sau" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <p class="small text-muted mt-4">We partner with clients across North America, Europe, and the Middle East.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

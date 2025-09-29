@@ -1,0 +1,41 @@
+{% extends 'website/base.html' %}
+{% block title %}Blog — Ateeq World{% endblock %}
+{% block meta_description %}Insights, marketing tips, and creative updates from the Ateeq World digital agency team.{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container text-center">
+        <span class="badge bg-success text-uppercase">Insights</span>
+        <h1 class="fw-bold mt-3">Ideas shaping the future of digital</h1>
+        <p class="lead text-muted">Practical advice to help your team plan smarter launches and stronger campaigns.</p>
+        <form method="get" class="blog-search mt-4">
+            <div class="input-group input-group-lg">
+                <input type="search" name="q" class="form-control" placeholder="Search articles" value="{{ query }}">
+                <button class="btn btn-success" type="submit"><i class="bi bi-search"></i> Search</button>
+            </div>
+        </form>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for post in posts %}
+                <div class="col-lg-4 col-md-6">
+                    <article class="card blog-card h-100">
+                        {% if post.hero_image_url %}
+                            <img src="{{ post.hero_image_url }}" class="card-img-top" alt="{{ post.title }}" loading="lazy">
+                        {% endif %}
+                        <div class="card-body">
+                            <span class="badge bg-dark text-uppercase">{{ post.published_at|date:'M d, Y' }}</span>
+                            <h2 class="h5 fw-semibold mt-3">{{ post.title }}</h2>
+                            <p class="text-muted">{{ post.excerpt }}</p>
+                            <a class="btn btn-link text-success p-0" href="{% url 'website:blog_detail' post.slug %}">Read article <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted">Publish new posts from the admin dashboard to populate the blog.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

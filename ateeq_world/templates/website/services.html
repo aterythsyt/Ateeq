@@ -1,0 +1,47 @@
+{% extends 'website/base.html' %}
+{% block title %}Services — Ateeq World{% endblock %}
+{% block meta_description %}Video editing, web development, and social media management services tailored for modern brands.{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container text-center">
+        <span class="badge bg-success text-uppercase">Services</span>
+        <h1 class="fw-bold mt-3">Strategic services engineered for growth</h1>
+        <p class="lead text-muted">We mix storytelling, design, and performance marketing to accelerate your campaigns.</p>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for service in services %}
+                <div class="col-lg-4 col-md-6" id="{{ service.slug|default:service.id }}">
+                    <div class="card h-100 service-detail">
+                        <div class="card-body">
+                            <div class="icon-wrapper mb-3"><i class="{{ service.icon }}"></i></div>
+                            <h2 class="h4 fw-semibold">{{ service.title }}</h2>
+                            <p class="text-muted">{{ service.description|linebreaks }}</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pt-0 pb-4">
+                            <a class="btn btn-success" href="{% url 'website:contact' %}">{{ service.call_to_action }}</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted">Add services via the admin dashboard to display them here.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<section class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h2 class="fw-bold">Need a bundled retainer?</h2>
+                <p class="mb-0">We build custom retainer programs that blend content production with web and social optimization.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-outline-light" href="{% url 'website:contact' %}">Request a proposal</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
